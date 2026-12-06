@@ -1,6 +1,8 @@
 /**
- * A sprig of fir with berries and two baubles, tucked into the bottom-left
- * corner of the window during the Christmas season. Purely decorative.
+ * A sprig of fir with berries and two baubles, tucked into a bottom corner of
+ * the window during the Christmas season. Purely decorative. On phones it is
+ * mirrored into the bottom-right corner, because the chat button owns the
+ * bottom-left there; it sits under the offers button if that one is shown.
  */
 
 const FIR = "#4B6147";
@@ -101,7 +103,7 @@ export function ChristmasCorner() {
     <svg
       aria-hidden="true"
       viewBox="0 0 260 230"
-      className="pointer-events-none fixed bottom-0 left-0 z-[55] w-[128px] drop-shadow-[0_2px_5px_rgba(44,42,38,0.22)] sm:w-[170px] lg:w-[215px]"
+      className="pointer-events-none fixed bottom-0 right-0 z-[45] w-[128px] -scale-x-100 md:right-auto md:left-0 md:z-[55] md:scale-x-100 drop-shadow-[0_2px_5px_rgba(44,42,38,0.22)] sm:w-[170px] lg:w-[215px]"
     >
       {SPRIGS.map((s, i) => {
         const { stem, needles } = sprigPaths(s);
