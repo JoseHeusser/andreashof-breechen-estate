@@ -20,6 +20,7 @@ import { FloatingLangSwitcher } from "@/components/floating-lang-switcher";
 import { PromotionsDrawer } from "@/components/promotions-drawer";
 import { MaintenancePage } from "@/components/maintenance-page";
 import { ChatWidget } from "@/components/ai-agent/chat-widget";
+import { isSnowSeason, Snowfall } from "@/components/snowfall";
 import { APPLE_TOUCH_ICON, FAVICON_ICO, FAVICON_SVG } from "@/lib/logos";
 
 // Public site is hidden behind a "coming soon" page when this env var is true.
@@ -228,6 +229,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LangProvider>
         <PageVisitTracker />
+        {!bypass ? <SeasonalSnow /> : null}
         {showMaintenance ? (
           <MaintenancePage />
         ) : (
@@ -291,6 +293,14 @@ function PageVisitTracker() {
   }, [pathname]);
 
   return null;
+}
+
+function SeasonalSnow() {
+  // Client-only: the season depends on the visitor's clock, and a canvas has
+  // nothing to render on the server.
+  const [show, setShow] = useState(false);
+  useEffect(() => setShow(isSnowSeason()), []);
+  return show ? <Snowfall /> : null;
 }
 
 function GlobalScrollEffects() {
