@@ -21,6 +21,7 @@ import { PromotionsDrawer } from "@/components/promotions-drawer";
 import { MaintenancePage } from "@/components/maintenance-page";
 import { ChatWidget } from "@/components/ai-agent/chat-widget";
 import { isSnowSeason, Snowfall } from "@/components/snowfall";
+import { ChristmasCorner } from "@/components/christmas-corner";
 import { APPLE_TOUCH_ICON, FAVICON_ICO, FAVICON_SVG } from "@/lib/logos";
 
 // Public site is hidden behind a "coming soon" page when this env var is true.
@@ -300,7 +301,13 @@ function SeasonalSnow() {
   // nothing to render on the server.
   const [show, setShow] = useState(false);
   useEffect(() => setShow(isSnowSeason()), []);
-  return show ? <Snowfall /> : null;
+  if (!show) return null;
+  return (
+    <>
+      <ChristmasCorner />
+      <Snowfall />
+    </>
+  );
 }
 
 function GlobalScrollEffects() {
